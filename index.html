@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261206233550';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261206233840';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +108,6 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 <div id="gate"><div class="g-rail"></div><div class="g-train"><span class="puff"></span><svg viewBox="0 0 280 72"><use href="#train"/></svg></div>
  <div class="g-in">
   <div class="g-jj hi">॥ जय जिनेन्द्र ॥</div>
-  <div class="forwho" id="forwho" hidden><b id="fwname"></b><em class="hi">यह निमंत्रण ख़ास आपके लिए है</em></div>
   <button class="tk" id="tk" aria-label="Tap your ticket to board and open the invitation">
    <div class="top"><span>WEDDING SPECIAL · 0202</span></div>
    <h2>Mihir <b>&amp;</b> Akshita</h2>
@@ -550,7 +549,7 @@ nm=nm.replace(/(^|\s)(\S)/g,(m,x,y)=>x+y.toUpperCase());
 const hasFam=/family|parivar|परिवार/i.test(nm),famName=nm?(hasFam?nm:nm+' & family'):'';
 const gpax=document.getElementById('gpax'),dear=document.getElementById('dear');
 if(nm){
- document.getElementById('fwname').textContent=famName;document.getElementById('forwho').hidden=false;
+ 
  gpax.textContent=nm.length>14?nm.slice(0,13)+'…':nm;
  dear.textContent='Dear '+(hasFam?nm+' ji':nm+' ji & family')+',';dear.hidden=false;
  const fp=document.getElementById('fpers');fp.textContent=nm+' ji, aapke bina yeh train adhoori hai. Hum raah dekhenge!';fp.hidden=false;
