@@ -571,7 +571,7 @@ document.getElementById('cal').href='https://calendar.google.com/calendar/render
 
 const burst=(x,y,n,cols)=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.className='pt';b.style.left=x+'px';b.style.top=y+'px';b.style.background=cols[i%cols.length];b.style.setProperty('--x',(Math.random()*460-230)+'px');b.style.setProperty('--y',(-140-Math.random()*340)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),2000)}};
 const at=el=>{const q=el.getBoundingClientRect();return[q.left+q.width/2,q.top]};
-document.getElementById('names').innerHTML=[['Shri Sachin Jain & Smt. Mohini Jain','Chacha ji · Chachi ji'],['Shri Manoj Kumar Jain & Smt. Sangeeta Jain','Phupha ji · Bua ji'],['Ishu & Prerna','Bade Bhaiya · Bhabhi'],['Nishkarsh','Bade Bhaiya'],['Tushar & Nayay','Chhote Bhai']].map(n=>`<li><b>${n[0].replace(/&/g,'&amp;')}</b><small>${n[1]}</small></li>`).join('');
+document.getElementById('names').innerHTML=[['Shri Dinesh Jain & Smt. Uma Jain','Dada ji · Dadi ji'],['Shri Sachin Jain & Smt. Mohini Jain','Chacha ji · Chachi ji'],['Shri Manoj Kumar Jain & Smt. Sangeeta Jain','Phupha ji · Bua ji'],['Ishu & Prerna','Bade Bhaiya · Bhabhi'],['Nishkarsh','Bade Bhaiya'],['Tushar & Nayay','Chhote Bhai']].map(n=>`<li><b>${n[0].replace(/&/g,'&amp;')}</b><small>${n[1]}</small></li>`).join('');
 {const base=document.getElementById('mk-base'),names=document.getElementById('mk-names'),out=document.getElementById('mk-out');
  base.value=location.href.split('#')[0];
  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
