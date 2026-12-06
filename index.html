@@ -402,6 +402,9 @@ footer .kids{font-size:16px;color:var(--soft)}
 .ftrain svg{display:block;width:100%}
 .frail{position:absolute;left:0;right:0;bottom:24px;height:12px;background:linear-gradient(#8a97a6,#8a97a6) 0 2px/100% 2px no-repeat,linear-gradient(#8a97a6,#8a97a6) 0 9px/100% 2px no-repeat,repeating-linear-gradient(90deg,#b49377 0 7px,transparent 7px 22px)}
 .pt{position:fixed;width:12px;height:16px;border-radius:70% 0 70% 0;pointer-events:none;z-index:60;animation:pf 1.9s ease-out forwards}
+.fl{position:fixed;top:-50px;pointer-events:none;z-index:60;font-style:normal;line-height:1;font-size:var(--s);animation:flfall var(--d) cubic-bezier(.3,.2,.6,1) forwards;will-change:transform}
+.fp{width:13px;height:17px;border-radius:70% 0 70% 0}
+@keyframes flfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),calc(100vh + 100px)) rotate(var(--r))}}
 @keyframes pf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 #mt{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;display:none;place-items:center;box-shadow:0 10px 24px -10px #24364a88}
 #mt svg{width:24px;height:24px}
@@ -626,7 +629,8 @@ const sbl=document.getElementById('sbl'),sbr=()=>{sbl.innerHTML=SONGS.map((x,i)=
 sbl.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;M.song(+b.dataset.i);sbr();ico()});
 
 document.addEventListener('visibilitychange',()=>M.hide(document.hidden));
-document.getElementById('bless').addEventListener('click',ev=>burst(...at(ev.currentTarget),36,PET));
+const shower=()=>{const W=innerWidth,FL=['🌸','🌼','🌺','🏵️','💮'];for(let i=0;i<110;i++){const e=document.createElement('i'),em=Math.random()<.45;e.className=em?'fl fe':'fl fp';if(em)e.textContent=FL[i%FL.length];else e.style.background=PET[i%PET.length];e.style.left=(Math.random()*W)+'px';e.style.setProperty('--d',(3.2+Math.random()*3.2)+'s');e.style.animationDelay=(Math.random()*1.6)+'s';e.style.setProperty('--x',(Math.random()*180-90)+'px');e.style.setProperty('--r',(Math.random()*720-360)+'deg');e.style.setProperty('--s',(18+Math.random()*18)+'px');document.body.appendChild(e);setTimeout(()=>e.remove(),8600)}};
+document.getElementById('bless').addEventListener('click',ev=>{shower();burst(...at(ev.currentTarget),30,PET)});
 document.getElementById('dhol').addEventListener('click',ev=>{burst(...at(ev.currentTarget),30,PET);if(!M.on){M.toggle();ico()}M.fill()});
 const tk=document.getElementById('tk');
 const gateEl=document.getElementById('gate'),root=document.documentElement,mh=document.getElementById('mhint');
