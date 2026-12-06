@@ -319,7 +319,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 @media(max-width:760px){.jr .line::before{left:22px}.eng{left:22px}.board2{margin-left:46px}.stn,.stn:nth-of-type(odd){width:auto;margin-left:52px}.stn::before,.stn:nth-of-type(odd)::before,.stn:nth-of-type(even)::before{left:-39px;right:auto}}
 </style>
 <section class="band jr"><div class="wrap">
- <div class="c rv"><span class="tag"><i></i>The journey</span><h2 class="ttl">Four days, eleven stations</h2><div class="sub">Har station pe rukna hai, har station pe naachna hai.</div></div>
+ <div class="c rv"><span class="tag"><i></i>The journey</span><h2 class="ttl">Four days, ten stations</h2><div class="sub">Har station pe rukna hai, har station pe naachna hai.</div></div>
  <div class="line" id="line">
   <div class="eng" id="eng" aria-hidden="true"><svg viewBox="0 0 46 70"><rect x="5" y="6" width="36" height="52" rx="12" fill="#e8836b"/><rect x="11" y="12" width="24" height="16" rx="5" fill="#dff1fb"/><circle cx="23" cy="44" r="6" fill="#f6d36b"/><rect x="9" y="58" width="28" height="6" rx="3" fill="#24364a"/></svg></div>
   <div id="stns"></div>
@@ -521,15 +521,14 @@ const ST=[
  {b:'Day 2 · Mon, 1 Feb',h:'दूसरा दिन',ev:[
   ['9:00 AM','Phaldan & Lagan','फलदान · लगन','lagan','#e8836b','Lagan aayi, ab koi rok nahi sakta.'],
   ['12:00 PM','Haldi','हल्दी','haldi','#9d8fd6','Haldi lagegi, gaal laal honge, and everyone in lavender.','Dress code: Lavender'],
-  ['3:00 PM','Bhaat & Mayra','भात / मायरा','bhaat','#7fb59a','Mama ji ki entry, full shaan se.'],
   ['6:00 PM','Ring Ceremony & Sangeet','सगाई · संगीत','ring','#e48aa0','Rings exchanged, dance floor taken over.']]},
  {b:'Day 3 · Tue, 2 Feb',h:'शुभ विवाह',ev:[
   ['9:00 AM','Nikrosi','निकरौसी','nikrosi','#6fa8d6','Dulhe raja sehra baandh ke ghodi pe sawaar.'],
-  ['12:00 PM','Baraat','बारात','baraat','#e8836b','Dulha chala dulhan ko lene, baraati chale naachne!',0,1],
+  ['12:00 PM','Baraat','बारात','baraat','#e8836b','Dulha chala dulhan ko lene! Bringing the noise, the moves and the groom.',0,1],
   ['2:00 PM','Varmala','वरमाला','varmala','#e2a43a','Jaimala ki ghadi. Who gets lifted higher, we will see!'],
-  ['3:00 PM','Phere','फेरे','phere','#e8836b','Saat phere, saat vachan, ek saath ka safar.'],
+  ['3:00 PM','Phere','फेरे','phere','#e8836b','Forever begins with saat phere.'],
   ['6:00 PM','Reception','स्वागत समारोह','reception','#9d8fd6','Khana, photo, aur phir khana.']]},
- {b:'Day 4 · Wed, 3 Feb',h:'विदाई',ev:[['4:00 AM','Vidai','विदाई','vidai','#9d8fd6','Aansu, aashirwad aur phoolon se saji gaadi. Bhabhi ji ko ghar le aayenge.']]}
+ {b:'Day 4 · Wed, 3 Feb',h:'विदाई',ev:[['4:00 AM','Vidai','विदाई','vidai','#9d8fd6','Aansu, aashirwad aur phoolon se saji gaadi. Dulhan ko ghar le aayenge.']]}
 ];
 document.getElementById('stns').innerHTML=ST.map(d=>`<div class="board2 rv">${d.b}<small class="hi">${d.h}</small></div><div>${d.ev.map(e=>`<article class="stn rv${e[7]?' star':''}" style="--c:${e[4]}"><div class="sc">${scene(e[3])}</div><div class="tm">${e[0]}</div><h3>${e[1]}<span class="hi">${e[2]}</span></h3><p>${e[5]}</p>${e[6]?`<span class="dc">${e[6]}</span>`:''}</article>`).join('')}</div>`).join('');
 
