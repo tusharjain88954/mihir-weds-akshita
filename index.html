@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261206233223';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261206233550';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -97,6 +97,9 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 .boarded .tapcue,.boarded .tapring{display:none}
 .tk:not(.boarded){box-shadow:0 30px 60px -28px #24364a66,0 0 0 0 #e8836b66;animation:bob 3.2s ease-in-out infinite,glow 2.2s ease-out infinite}
 @keyframes glow{0%{box-shadow:0 30px 60px -28px #24364a66,0 0 0 0 #e8836b55}100%{box-shadow:0 30px 60px -28px #24364a66,0 0 0 18px #e8836b00}}
+.g-hint.gdone{color:transparent}.g-hint.gdone .g-sub{display:none}.g-hint.gdone .hi{color:var(--coral)!important}
+.ghpop{display:inline-block;animation:ghpop .5s cubic-bezier(.3,1.6,.5,1) both;color:var(--coral)}
+@keyframes ghpop{from{transform:scale(.6);opacity:0}}
 .g-sub{display:block;font:400 14px Nunito;margin-top:4px;opacity:.85}
 .mhint{position:fixed;right:78px;bottom:26px;z-index:41;background:var(--ink);color:#fff;font:600 14px Fredoka;padding:7px 14px;border-radius:20px;box-shadow:0 10px 24px -10px #24364a88;animation:pop .5s both}
 .mhint[hidden]{display:none}
@@ -547,7 +550,7 @@ nm=nm.replace(/(^|\s)(\S)/g,(m,x,y)=>x+y.toUpperCase());
 const hasFam=/family|parivar|परिवार/i.test(nm),famName=nm?(hasFam?nm:nm+' & family'):'';
 const gpax=document.getElementById('gpax'),dear=document.getElementById('dear');
 if(nm){
- document.getElementById('fwname').textContent=famName;document.getElementById('forwho').hidden=false;document.getElementById('ghi').textContent=nm+' ji, aapki seat confirm hai! 🎟️';
+ document.getElementById('fwname').textContent=famName;document.getElementById('forwho').hidden=false;
  gpax.textContent=nm.length>14?nm.slice(0,13)+'…':nm;
  dear.textContent='Dear '+(hasFam?nm+' ji':nm+' ji & family')+',';dear.hidden=false;
  const fp=document.getElementById('fpers');fp.textContent=nm+' ji, aapke bina yeh train adhoori hai. Hum raah dekhenge!';fp.hidden=false;
@@ -659,10 +662,11 @@ const gateEl=document.getElementById('gate'),root=document.documentElement,mh=do
 let boardedNow=false;
 if(!gateEl.classList.contains('gone'))root.style.overflow='hidden';
 const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('boarded');
+ {const gh=document.getElementById('ghi');gh.textContent=(nm?nm+' ji, aapki':'Aapki')+' seat confirm hai! 🎟️';gh.classList.add('ghpop');gh.parentElement.classList.add('gdone');}
  if(withSound){try{M.start()}catch(err){}}
  mt.style.display='grid';ico();
- setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),900);
- setTimeout(()=>{gateEl.classList.add('gone');root.style.overflow=''},1250);
+ setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),1300);
+ setTimeout(()=>{gateEl.classList.add('gone');root.style.overflow=''},2000);
  if(!withSound){setTimeout(()=>{if(!M.on)mh.hidden=false},1500);
   const go=e=>{if(e.target.closest&&e.target.closest('#mt'))return;if(!M.on){try{M.start()}catch(err){}ico()}mh.hidden=true;['pointerdown','keydown'].forEach(t=>removeEventListener(t,go,true))};
   ['pointerdown','keydown'].forEach(t=>addEventListener(t,go,true));
