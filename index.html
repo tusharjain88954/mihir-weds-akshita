@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261206232734';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261206232947';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -114,7 +114,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
    <span class="stamp">BOARDED</span>
    <span class="tapring" aria-hidden="true"></span><span class="tapcue" aria-hidden="true">👆</span>
   </button>
-  <div class="g-hint"><span class="hi">चलो, सवारी तैयार है!</span>Tap the ticket to board · sound on<small class="g-sub">or just scroll down to hop on</small></div>
+  <div class="g-hint"><span class="hi" id="ghi">चलो, सवारी तैयार है!</span>Tap the ticket to board · sound on<small class="g-sub">or just scroll down to hop on</small></div>
  </div>
 </div>
 
@@ -542,11 +542,12 @@ const qs=new URLSearchParams(location.search);
 const raw=decodeURIComponent((location.hash||'').slice(1));
 const isMaker=raw==='make-links'||qs.has('make-links');
 let nm=(qs.get('name')||qs.get('to')||(isMaker?'':raw.replace(/[-_]+/g,' '))).replace(/\s+/g,' ').trim().slice(0,40);
+if(nm){try{localStorage.setItem('mwa_name',nm)}catch(e){}}else if(!isMaker){try{nm=(localStorage.getItem('mwa_name')||'').slice(0,40)}catch(e){}}
 nm=nm.replace(/(^|\s)(\S)/g,(m,x,y)=>x+y.toUpperCase());
 const hasFam=/family|parivar|परिवार/i.test(nm),famName=nm?(hasFam?nm:nm+' & family'):'';
 const gpax=document.getElementById('gpax'),dear=document.getElementById('dear');
 if(nm){
- document.getElementById('fwname').textContent=famName;document.getElementById('forwho').hidden=false;
+ document.getElementById('fwname').textContent=famName;document.getElementById('forwho').hidden=false;document.getElementById('ghi').textContent=nm+' ji, aapki seat confirm hai! 🎟️';
  gpax.textContent=nm.length>14?nm.slice(0,13)+'…':nm;
  dear.textContent='Dear '+(hasFam?nm+' ji':nm+' ji & family')+',';dear.hidden=false;
  const fp=document.getElementById('fpers');fp.textContent=nm+' ji, aapke bina yeh train adhoori hai. Hum raah dekhenge!';fp.hidden=false;
