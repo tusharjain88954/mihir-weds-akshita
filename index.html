@@ -396,6 +396,11 @@ footer .kids{font-size:16px;color:var(--soft)}
 .ask textarea:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .ask .wa{margin-top:12px;width:100%;background:#2fa866}
 .ask .num{text-align:center;font-size:14px;color:var(--soft);margin-top:8px}
+.views{display:flex;align-items:center;justify-content:center;gap:8px;margin:30px auto 0;width:max-content;max-width:100%;background:#fff;border-radius:30px;padding:6px 16px;font-size:15px;color:var(--soft);box-shadow:0 10px 24px -16px #24364a66}
+.views[hidden]{display:none}
+.views b{font:600 18px Fredoka;color:var(--ink);font-variant-numeric:tabular-nums}
+.vdot{width:8px;height:8px;border-radius:50%;background:#2fa866;box-shadow:0 0 0 0 #2fa86688;animation:vpulse 1.8s infinite}
+@keyframes vpulse{70%{box-shadow:0 0 0 8px #2fa86600}100%{box-shadow:0 0 0 0 #2fa86600}}
 .wm{display:inline-grid;justify-items:center;gap:2px;margin:34px auto 0;padding:10px 20px;border-radius:24px;background:#ffffff8c;border:1.5px dashed #ffffffcc;color:var(--ink);text-decoration:none;opacity:.85;transition:opacity .2s,transform .2s}
 .wm:hover,.wm:focus-visible{opacity:1;transform:translateY(-2px)}
 .wm:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
@@ -440,6 +445,7 @@ footer .kids{font-size:16px;color:var(--soft)}
   <a class="btn wa" id="askbtn" target="_blank" rel="noopener" href="https://wa.me/919144682214"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z"/></svg>Ask on WhatsApp</a>
   <div class="num">or message +91 91446 82214</div>
  </div>
+ <div class="views" id="views" hidden><span class="vdot"></span><b id="vcount">0</b><span id="vlabel">families have opened this invite</span></div>
  <a class="wm" id="wm" target="_blank" rel="noopener" href="https://wa.me/919144682214?text=Hi%20Tushar!%20I%20saw%20the%20Mihir%20%26%20Akshita%20wedding%20invite%20and%20loved%20it%20%F0%9F%98%8D"><span class="wm-l">Crafted with <b>❤️</b> by Tushar Jain</span><span class="wm-s"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Want an invite like this? Say hi on WhatsApp</span></a>
 </div>
 <div class="frail"></div><div class="ftrain" id="ftr" aria-hidden="true"><svg viewBox="0 0 280 72"><use href="#train"/></svg></div>
@@ -593,6 +599,14 @@ document.getElementById('names').innerHTML=[['Shri Dinesh Jain & Smt. Uma Jain',
  const copy=(t,btn)=>{navigator.clipboard.writeText(t).then(()=>{const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>btn.textContent=o,1200)}).catch(()=>{btn.textContent='Copy failed'})};
  out.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;copy(mk(clean(),links[+b.dataset.i]),b)});
  document.getElementById('mk-all').addEventListener('click',e=>{const b=clean();copy(links.map(n=>n+': '+mk(b,n)).join('\n'),e.currentTarget)});
+}
+{const NS='tusharjain88954-mwa2027',KEY='unique-views',API='https://abacus.jasoncameron.dev';
+ const live=/github\.io$/.test(location.hostname);
+ let seen=false;try{seen=localStorage.getItem('mwa_seen')==='1'}catch(e){try{seen=sessionStorage.getItem('mwa_seen')==='1'}catch(e2){}}
+ const mark=()=>{try{localStorage.setItem('mwa_seen','1')}catch(e){try{sessionStorage.setItem('mwa_seen','1')}catch(e2){}}};
+ const url=`${API}/${live&&!seen?'hit':'get'}/${NS}/${KEY}`;
+ const show=n=>{if(typeof n!=='number'||n<1)return;const el=document.getElementById('vcount'),box=document.getElementById('views');document.getElementById('vlabel').textContent=n===1?'family has opened this invite':'families have opened this invite';box.hidden=false;let c=0;const st=Math.max(1,Math.ceil(n/40)),t=setInterval(()=>{c=Math.min(n,c+st);el.textContent=c.toLocaleString('en-IN');if(c>=n)clearInterval(t)},30)};
+ fetch(url,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d){if(live&&!seen)mark();show(d.value)}}).catch(()=>{});
 }
 const PET=['#f6d36b','#f4b0a0','#c4bbea','#ffffff','#a7d3b8'];
 
