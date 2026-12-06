@@ -383,7 +383,10 @@ footer .names{max-width:720px;margin:0 auto 30px;background:#ffffffb3;border-rad
 footer .nh{color:var(--coral);font-size:21px}
 footer .lead{font:600 20px Fredoka;margin:2px 0 14px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px 18px}
-footer li{font-size:16px;padding:6px 0;border-bottom:1.5px dashed #e9d9cf}
+footer li{padding:8px 0;border-bottom:1.5px dashed #e9d9cf}
+footer li b{display:block;font:600 17px Fredoka;color:var(--ink)}
+footer li small{display:block;font-size:14px;color:var(--coral)}
+footer .lsub{font-size:15px;color:var(--soft);margin:-10px 0 14px}
 footer .kids{font-size:16px;color:var(--soft)}
 .fpers{max-width:620px;margin:-10px auto 22px;font-size:clamp(20px,3.4vw,26px);color:var(--lav)}
 .fpers[hidden]{display:none}
@@ -415,7 +418,7 @@ footer .kids{font-size:16px;color:var(--soft)}
  <div class="fpers hi" id="fpers" hidden></div>
  <div class="names">
   <div class="nh hi">दर्शनाभिलाषी</div>
-  <div class="lead">Mrs. Sweta Jain &amp; the entire Jain family</div>
+  <div class="lead">Smt. Sweta Jain &amp; Late Shri Sanjay Jain ji</div><div class="lsub">along with the entire Jain family</div>
   <ul id="names"></ul>
   <div class="nh hi" style="margin-top:18px">बाल मनुहार</div>
   <div class="kids">Chhota Naam · Chhota Naam · Chhota Naam</div>
@@ -568,7 +571,7 @@ document.getElementById('cal').href='https://calendar.google.com/calendar/render
 
 const burst=(x,y,n,cols)=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.className='pt';b.style.left=x+'px';b.style.top=y+'px';b.style.background=cols[i%cols.length];b.style.setProperty('--x',(Math.random()*460-230)+'px');b.style.setProperty('--y',(-140-Math.random()*340)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),2000)}};
 const at=el=>{const q=el.getBoundingClientRect();return[q.left+q.width/2,q.top]};
-document.getElementById('names').innerHTML=['Shri Naam Jain & Smt. Naam Jain','Shri Naam Jain & Smt. Naam Jain','Shri Naam Jain & Smt. Naam Jain','Shri Naam Jain & Smt. Naam Jain','Shri Naam Jain & Smt. Naam Jain','Shri Naam Jain & Smt. Naam Jain'].map(n=>`<li>${n}</li>`).join('');
+document.getElementById('names').innerHTML=[['Shri Sachin Jain & Smt. Mohini Jain','Chacha ji · Chachi ji'],['Shri Manoj Kumar Jain & Smt. Sangeeta Jain','Phupha ji · Bua ji'],['Ishu & Prerna','Bade Bhaiya · Bhabhi'],['Nishkarsh','Bade Bhaiya'],['Tushar & Nayay','Chhote Bhai']].map(n=>`<li><b>${n[0].replace(/&/g,'&amp;')}</b><small>${n[1]}</small></li>`).join('');
 {const base=document.getElementById('mk-base'),names=document.getElementById('mk-names'),out=document.getElementById('mk-out');
  base.value=location.href.split('#')[0];
  const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
