@@ -89,6 +89,16 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 .g-train svg{display:block;width:100%}
 .g-train .puff{left:68%}
 @keyframes gtr{from{transform:translateX(-280px)}to{transform:translateX(calc(100vw + 20px))}}
+.tapcue{position:absolute;right:14px;bottom:-30px;font-size:44px;line-height:1;pointer-events:none;filter:drop-shadow(0 6px 8px #24364a44);animation:tapb 1.3s ease-in-out infinite;z-index:3}
+@keyframes tapb{0%,100%{transform:translate(0,0) rotate(-12deg)}45%{transform:translate(-4px,-14px) rotate(-12deg)}60%{transform:translate(-4px,-10px) rotate(-12deg) scale(.92)}}
+.tapring{position:absolute;right:30px;bottom:6px;width:34px;height:34px;border-radius:50%;border:3px solid var(--coral);pointer-events:none;animation:ring 1.3s ease-out infinite;z-index:2}
+@keyframes ring{0%,40%{transform:scale(.3);opacity:0}55%{opacity:1}100%{transform:scale(1.7);opacity:0}}
+.boarded .tapcue,.boarded .tapring{display:none}
+.tk:not(.boarded){box-shadow:0 30px 60px -28px #24364a66,0 0 0 0 #e8836b66;animation:bob 3.2s ease-in-out infinite,glow 2.2s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 30px 60px -28px #24364a66,0 0 0 0 #e8836b55}100%{box-shadow:0 30px 60px -28px #24364a66,0 0 0 18px #e8836b00}}
+.g-sub{display:block;font:400 14px Nunito;margin-top:4px;opacity:.85}
+.mhint{position:fixed;right:78px;bottom:26px;z-index:41;background:var(--ink);color:#fff;font:600 14px Fredoka;padding:7px 14px;border-radius:20px;box-shadow:0 10px 24px -10px #24364a88;animation:pop .5s both}
+.mhint[hidden]{display:none}
 .g-hint{text-align:center;color:var(--soft);font-weight:700}.g-hint .hi{display:block;font-size:24px;color:var(--ink)}
 </style>
 <div id="gate"><div class="g-rail"></div><div class="g-train"><span class="puff"></span><svg viewBox="0 0 280 72"><use href="#train"/></svg></div>
@@ -101,8 +111,9 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
    <div class="rt"><span>BLR</span><i></i><span>JALPURA</span><i></i><span>ETW</span></div>
    <div class="meta"><div>Date<b>2 Feb 2027</b></div><div>Passenger<b id="gpax">You</b></div><div>Coach<b>Family</b></div></div>
    <span class="stamp">BOARDED</span>
+   <span class="tapring" aria-hidden="true"></span><span class="tapcue" aria-hidden="true">👆</span>
   </button>
-  <div class="g-hint"><span class="hi">चलो, सवारी तैयार है!</span>Tap the ticket to board · sound on</div>
+  <div class="g-hint"><span class="hi">चलो, सवारी तैयार है!</span>Tap the ticket to board · sound on<small class="g-sub">or just scroll down to hop on</small></div>
  </div>
 </div>
 
@@ -445,6 +456,7 @@ footer .kids{font-size:16px;color:var(--soft)}
 </div></div>
 <div id="sb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="sbl"></span></div>
 <button id="mt" aria-label="Pause music"></button>
+<div class="mhint" id="mhint" hidden>🎵 Tap anywhere for music</div>
 
 <script>
 {
@@ -614,7 +626,26 @@ document.addEventListener('visibilitychange',()=>M.hide(document.hidden));
 document.getElementById('bless').addEventListener('click',ev=>burst(...at(ev.currentTarget),36,PET));
 document.getElementById('dhol').addEventListener('click',ev=>{burst(...at(ev.currentTarget),30,PET);if(!M.on){M.toggle();ico()}M.fill()});
 const tk=document.getElementById('tk');
-tk.addEventListener('click',()=>{tk.classList.add('boarded');try{M.start()}catch(err){}mt.style.display='grid';ico();setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),900);setTimeout(()=>document.getElementById('gate').classList.add('gone'),1250)},{once:true});
+const gateEl=document.getElementById('gate'),root=document.documentElement,mh=document.getElementById('mhint');
+let boardedNow=false;
+if(!gateEl.classList.contains('gone'))root.style.overflow='hidden';
+const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('boarded');
+ if(withSound){try{M.start()}catch(err){}}
+ mt.style.display='grid';ico();
+ setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),900);
+ setTimeout(()=>{gateEl.classList.add('gone');root.style.overflow=''},1250);
+ if(!withSound){setTimeout(()=>{if(!M.on)mh.hidden=false},1500);
+  const go=e=>{if(e.target.closest&&e.target.closest('#mt'))return;if(!M.on){try{M.start()}catch(err){}ico()}mh.hidden=true;['pointerdown','keydown'].forEach(t=>removeEventListener(t,go,true))};
+  ['pointerdown','keydown'].forEach(t=>addEventListener(t,go,true));
+  mt.addEventListener('click',()=>{mh.hidden=true},{once:true});}
+};
+tk.addEventListener('click',()=>board(true));
+let gest=0,lastG=0,ty=null;
+const bump=()=>{if(boardedNow)return;const n=Date.now();if(n-lastG>450){gest++;lastG=n;if(gest>2)board(false)}};
+gateEl.addEventListener('wheel',bump,{passive:true});
+gateEl.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+gateEl.addEventListener('touchmove',e=>{if(ty!==null&&Math.abs(e.touches[0].clientY-ty)>30){ty=e.touches[0].clientY;bump()}},{passive:true});
+addEventListener('keydown',e=>{if(!boardedNow&&['ArrowDown','PageDown',' ','ArrowUp','PageUp'].includes(e.key))bump()});
 }
 </script>
 </body>
