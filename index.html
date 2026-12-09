@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261209224640';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261209224906';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +242,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
   <div class="big">02<span>.</span>02<span>.</span>2027</div>
   <div class="day">Tuesday · the Baraat departs at 12 noon</div>
   <div class="flaps" id="cd"></div>
-  <div class="dbtns"><a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a><button class="btn l share-img" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share as image</button></div>
+  <div class="dbtns"><a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a></div>
  </div>
 </div></section>
 
@@ -440,6 +440,9 @@ footer .kids{font-size:16px;color:var(--soft)}
 @keyframes pf{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 #mt{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;display:none;place-items:center;box-shadow:0 10px 24px -10px #24364a88}
 #mt svg{width:24px;height:24px}
+#shb{position:fixed;right:16px;bottom:80px;z-index:40;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:var(--ink);cursor:pointer;display:none;place-items:center;box-shadow:0 10px 24px -10px #24364a88}
+#shb svg{width:23px;height:23px}
+#shb.busy svg{animation:shspin 1s linear infinite;opacity:.5}@keyframes shspin{to{transform:rotate(360deg)}}
 #sb{position:fixed;left:12px;right:82px;bottom:20px;z-index:40;display:flex;align-items:center;gap:6px;max-width:330px;background:#fff;color:var(--ink);border-radius:40px;padding:5px 6px 5px 12px;box-shadow:0 10px 24px -10px #24364a88}
 #sb[hidden]{display:none}
 #sb>svg{width:18px;height:18px;flex:none;fill:var(--lav);color:var(--lav)}
@@ -456,7 +459,7 @@ footer .kids{font-size:16px;color:var(--soft)}
   <div id="fam"></div>
  </div>
  </div>
- <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button><button class="btn l share-img" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share as image</button></div>
+ <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button></div>
  <div class="ask">
   <h3>Koi sawaal hai?</h3>
   <p>Travel, stay, timings or anything else, just ask us on WhatsApp.</p>
@@ -505,6 +508,7 @@ footer .kids{font-size:16px;color:var(--soft)}
 <div class="shm" id="shm" hidden role="dialog" aria-label="Share invite as image"><div class="shm-box"><img id="shimg" alt="Mihir weds Akshita invite card"><div class="shm-act"><button class="btn" id="shsh" type="button">Share</button><a class="btn l" id="shdl" download="Mihir-weds-Akshita.png" href="#">Download image</a><button class="btn l" id="shx" type="button">Close</button></div><p>On a phone you can also long-press the image to save it.</p></div></div>
 <div id="sb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="sbl"></span></div>
 <button id="mt" aria-label="Pause music"></button>
+<button id="shb" class="share-img" type="button" aria-label="Share invite as image" title="Share invite as image"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg></button>
 <div class="mhint" id="mhint" hidden>🎵 Tap anywhere for music</div>
 
 <script>
@@ -707,9 +711,9 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  const canShareFile=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
  const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir weds Akshita',text:'Mihir & Akshita · 2 Feb 2027 · Jalpura, Bhind\n'+SITE});return true}catch(e){return e&&e.name==='AbortError'}};
  const openModal=()=>{shimg.src=cardURL;shdl.href=cardURL;shsh.hidden=!canShareFile(cardFile);shm.hidden=false};
- const onClick=async ev=>{const b=ev.currentTarget,o=b.textContent;
+ const onClick=async ev=>{const b=ev.currentTarget;
   if(cardFile&&canShareFile(cardFile)){if(await doShare())return;openModal();return}
-  b.textContent='Preparing image…';b.disabled=true;await ensure();b.textContent=o;b.disabled=false;
+  b.classList.add('busy');b.disabled=true;await ensure();b.classList.remove('busy');b.disabled=false;
   if(!cardFile)return;openModal()};
  document.querySelectorAll('.share-img').forEach(b=>b.addEventListener('click',onClick));
  shsh.addEventListener('click',async()=>{if(await doShare())shm.hidden=true});
@@ -777,7 +781,7 @@ if(!gateEl.classList.contains('gone'))root.style.overflow='hidden';
 const board=withSound=>{if(boardedNow)return;boardedNow=true;tk.classList.add('boarded');
  {const gh=document.getElementById('ghi');gh.textContent=(nm?nm+' ji, aapki':'Aapki')+' seat confirm hai! 🎟️';gh.classList.add('ghpop');gh.parentElement.classList.add('gdone');}
  if(withSound){try{M.start()}catch(err){}}
- mt.style.display='grid';ico();
+ mt.style.display='grid';document.getElementById('shb').style.display='grid';ico();
  setTimeout(()=>burst(innerWidth/2,innerHeight/2,40,PET),250);setTimeout(()=>tk.classList.add('away'),1300);
  setTimeout(()=>{gateEl.classList.add('gone');root.style.overflow=''},2000);
  if(!withSound){setTimeout(()=>{if(!M.on)mh.hidden=false},1500);
