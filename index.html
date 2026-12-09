@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261209222941';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261209223627';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -624,7 +624,7 @@ const at=el=>{const q=el.getBoundingClientRect();return[q.left+q.width/2,q.top]}
  {h:'स्वागतकर्ता',e:'Swagatkarta',dense:[['Sangeeta & Manoj Kumar, Dr. Deepali & Dr. Vijay, Dr. Roopali & Dr. Sarvesh, Dr. Shefali & Dr. Neeraj','Bua & Phupha ji'],['Anushka','Behan']]},
  {h:'ननिहाल पक्ष',e:'Nanihal Paksh',dense:[['Smt. Prabha Devi','Nani'],['Anita & Dinesh','Nani & Nana'],['Preeti & Sanmat','Mami & Mama'],['Ruchi & Sourav','Mami & Mama'],['Seema & Pawan','Mausi & Mausa'],['Neena & Avesh','Mausi & Mausa'],['Gunjan & Ankur','Mausi & Mausa']]},
  {h:'बाल मनुहार',e:'Bal Manuhar',dense:[['Dhruvika','']]}
-];
+];window.__FAM=FAM;
 const ex=t=>t.replace(/&/g,'&amp;');
 document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div class="nh"><span class="hi">${g.h}</span><small>${g.e}</small></div>${g.list?`<ul>${g.list.map(n=>`<li${n[0].includes('&')||n[2]?' class="wide"':''}><b>${ex(n[0])}</b><small>${n[1]}</small></li>`).join('')}</ul>`:`<p class="dense">${g.dense.map(n=>`<b>${ex(n[0])}</b>${n[1]?` <small>(${n[1]})</small>`:''}`).join(', ')}</p>`}${g.end?`<div class="fend hi">${g.end}</div>`:''}</section>`).join('');}
 {const base=document.getElementById('mk-base'),names=document.getElementById('mk-names'),out=document.getElementById('mk-out');
@@ -649,31 +649,52 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  const arch=(c,x,y,w,h,rb)=>{const r=w/2;c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h-rb);c.arcTo(x+w,y+h,x+w-rb,y+h,rb);c.lineTo(x+rb,y+h);c.arcTo(x,y+h,x,y+h-rb,rb);c.closePath()};
  const train=(c,x,y,col)=>{c.fillStyle=col;[0,92].forEach(o=>{rr(c,x+o,y,84,40,10);c.fill()});rr(c,x+184,y-8,86,48,12);c.fill();c.fillStyle='#fff';for(const o of [0,92])for(let k=0;k<3;k++){rr(c,x+o+10+k*24,y+8,16,13,3);c.fill()}c.fillStyle='#dff1fb';rr(c,x+232,y-1,28,18,5);c.fill();c.fillStyle='#24364a';rr(c,x+198,y-26,14,18,3);c.fill();[x+20,x+64,x+112,x+156,x+206,x+248].forEach(wx=>{c.beginPath();c.arc(wx,y+44,8,0,7);c.fill()});c.fillStyle='#fff';[x+20,x+64,x+112,x+156,x+206,x+248].forEach(wx=>{c.beginPath();c.arc(wx,y+44,3,0,7);c.fill()})};
  async function make(){
-  try{await Promise.all(['600 92px Fredoka','700 44px Kalam','600 30px Nunito','500 27px Nunito','italic 500 24px Nunito'].map(f=>document.fonts.load(f,'॥ जय Aa')))}catch(e){}
-  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
-  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cfe7f8');g.addColorStop(.55,'#f4f8fb');g.addColorStop(1,'#fde9da');c.fillStyle=g;c.fillRect(0,0,W,H);
-  c.fillStyle='rgba(255,227,161,.5)';c.beginPath();c.arc(930,150,95,0,7);c.fill();c.fillStyle='#fff3c9';c.beginPath();c.arc(930,150,58,0,7);c.fill();
-  cloud(c,70,190,1.1);cloud(c,800,360,.9);cloud(c,40,560,.75);
-  c.textAlign='center';c.fillStyle='#e8836b';c.font='700 44px Kalam';c.fillText('॥ जय जिनेन्द्र ॥',W/2,95);
-  const pw=340,ph=400,px=(W-pw)/2,py=130;
-  arch(c,px-16,py-16,pw+32,ph+32,34);c.fillStyle='#fff';c.fill();arch(c,px-8,py-8,pw+16,ph+16,28);c.fillStyle='#ece8fb';c.fill();
+  try{await Promise.all(['600 72px Fredoka','700 40px Kalam','600 26px Nunito','500 22px Nunito','italic 500 20px Nunito','600 22px Fredoka'].map(f=>document.fonts.load(f,'॥ जय Aa')))}catch(e){}
   const im=document.querySelector('.win img');const img=await loadImg(im?im.src:'couple.jpg');
-  c.save();arch(c,px,py,pw,ph,22);c.clip();if(img){const s=Math.max(pw/img.width,ph/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}else{c.fillStyle='#c4bbea';c.fillRect(px,py,pw,ph)}c.restore();
-  let y=py+ph+100;
-  c.font='600 92px Fredoka';const wa=c.measureText('Mihir').width,wb=c.measureText('Akshita').width;c.font='700 54px Kalam';const ww=c.measureText(' weds ').width;let x=(W-(wa+ww+wb))/2;
-  c.textAlign='left';c.font='600 92px Fredoka';c.fillStyle='#24364a';c.fillText('Mihir',x,y);x+=wa;c.font='700 54px Kalam';c.fillStyle='#e8836b';c.fillText(' weds ',x,y-6);x+=ww;c.font='600 92px Fredoka';c.fillStyle='#24364a';c.fillText('Akshita',x,y);
-  c.textAlign='center';y+=36;c.font='600 38px Fredoka';const dt='Tuesday · 2 February 2027',dw=c.measureText(dt).width+64;rr(c,(W-dw)/2,y,dw,64,32);c.fillStyle='#fff';c.fill();c.fillStyle='#24364a';c.fillText(dt,W/2,y+45);
-  y+=106;c.font='600 30px Nunito';c.fillStyle='#5d6f82';c.fillText('Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)',W/2,y);
-  const rows=[['31 Jan','Mandap 8 PM'],['1 Feb','Lagun 9 AM · Phoolon ki Haldi 12 PM · Mayra 3 PM · Ring Ceremony & Sangeet 6 PM'],['2 Feb','Nikrosi 9 AM · Baraat 12 PM · Varmala 2 PM · Phere 3 PM · Reception 6 PM'],['3 Feb','Vidai 4 AM']];
-  const cx=90,cw=W-180,lx=cx+40,tx=cx+180,tw=cw-220;c.font='500 27px Nunito';const lines=rows.map(r=>wrap(c,r[1],tw));const ch=34+lines.reduce((s,l)=>s+l.length*37+14,0)+40;
-  y+=30;rr(c,cx,y,cw,ch,30);c.fillStyle='rgba(255,255,255,.93)';c.fill();
-  let yy=y+56;c.textAlign='left';rows.forEach((r,i)=>{c.font='600 28px Fredoka';c.fillStyle='#e8836b';c.fillText(r[0],lx,yy);c.font='500 27px Nunito';c.fillStyle='#24364a';lines[i].forEach((l,k)=>c.fillText(l,tx,yy+k*37));yy+=lines[i].length*37+14});
-  c.font='italic 500 24px Nunito';c.fillStyle='#6f5fc0';c.fillText('Haldi dress code: Lavender',tx,yy+4);
-  c.fillStyle='#cfe6d6';c.beginPath();c.moveTo(0,H-118);c.quadraticCurveTo(270,H-160,540,H-128);c.quadraticCurveTo(810,H-96,W,H-136);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
-  const ry=H-92;c.fillStyle='#b49377';for(let sx=0;sx<W;sx+=22)c.fillRect(sx,ry-2,7,14);c.fillStyle='#8a97a6';c.fillRect(0,ry,W,3);c.fillRect(0,ry+8,W,3);
-  train(c,70,ry-56,'#9d8fd6');c.save();c.translate(W-70,0);c.scale(-1,1);train(c,0,ry-56,'#e8836b');c.restore();
-  c.textAlign='center';c.font='600 22px Fredoka';c.fillStyle='#24364a';c.fillText('BLR  →  JALPURA  ←  ETW',W/2,ry-70);
-  c.font='600 23px Nunito';c.fillStyle='#5d6f82';c.fillText('Smt. Sweta Jain & the entire Jain family  ·  '+SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-30);
+  const strip=t=>t.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const wrapBy=(c,t,max,sep)=>{const w=t.split(sep),L=[];let l='';for(const x of w){const tt=l?l+sep+x:x;if(c.measureText(tt).width>max&&l){L.push(l+sep.trimEnd());l=x}else l=tt}if(l)L.push(l);return L};
+  const FAMD=(window.__FAM||[]).map(g=>({h:g.h,e:g.e,end:g.end||'',t:(g.list||g.dense).map(n=>n[0]+(n[1]?' ('+n[1]+')':'')).join(', ')}));
+  const W=1080;
+  const draw=(c,H)=>{
+   const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cfe7f8');g.addColorStop(.5,'#f4f8fb');g.addColorStop(1,'#fde9da');c.fillStyle=g;c.fillRect(0,0,W,H);
+   c.fillStyle='rgba(255,227,161,.5)';c.beginPath();c.arc(940,120,80,0,7);c.fill();c.fillStyle='#fff3c9';c.beginPath();c.arc(940,120,48,0,7);c.fill();
+   cloud(c,60,150,.95);cloud(c,820,300,.75);
+   c.textAlign='center';c.fillStyle='#e8836b';c.font='700 40px Kalam';c.fillText('॥ जय जिनेन्द्र ॥',W/2,70);
+   const pw=170,ph=205,px=(W-pw)/2,py=96;
+   arch(c,px-10,py-10,pw+20,ph+20,22);c.fillStyle='#fff';c.fill();arch(c,px-5,py-5,pw+10,ph+10,18);c.fillStyle='#ece8fb';c.fill();
+   c.save();arch(c,px,py,pw,ph,14);c.clip();if(img){const s=Math.max(pw/img.width,ph/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}else{c.fillStyle='#c4bbea';c.fillRect(px,py,pw,ph)}c.restore();
+   let y=py+ph+82;
+   c.font='600 72px Fredoka';const wa=c.measureText('Mihir').width,wb=c.measureText('Akshita').width;c.font='700 44px Kalam';const ww=c.measureText(' weds ').width;let x=(W-(wa+ww+wb))/2;
+   c.textAlign='left';c.font='600 72px Fredoka';c.fillStyle='#24364a';c.fillText('Mihir',x,y);x+=wa;c.font='700 44px Kalam';c.fillStyle='#e8836b';c.fillText(' weds ',x,y-5);x+=ww;c.font='600 72px Fredoka';c.fillStyle='#24364a';c.fillText('Akshita',x,y);
+   c.textAlign='center';y+=26;c.font='600 32px Fredoka';const dt='Tuesday · 2 February 2027',dw=c.measureText(dt).width+56;rr(c,(W-dw)/2,y,dw,54,27);c.fillStyle='#fff';c.fill();c.fillStyle='#24364a';c.fillText(dt,W/2,y+38);
+   y+=92;c.font='600 26px Nunito';c.fillStyle='#5d6f82';c.fillText('Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)',W/2,y);
+   /* functions, one per line */
+   const cx=90,cw=W-180,lx=cx+44,tcol=cx+250,ncol=cx+400;
+   const evs=ST.reduce((n,d)=>n+d.ev.length,0),ch=30+ST.length*40+evs*33+8;
+   y+=24;rr(c,cx,y,cw,ch,28);c.fillStyle='rgba(255,255,255,.93)';c.fill();
+   let yy=y+44;c.textAlign='left';
+   ST.forEach(d=>{c.font='600 24px Fredoka';c.fillStyle='#e8836b';c.fillText(d.b,lx,yy);yy+=40;
+    d.ev.forEach(e=>{c.font='600 22px Fredoka';c.fillStyle='#6f5fc0';c.fillText(e[0],tcol-150,yy-6);c.font='500 22px Nunito';c.fillStyle='#24364a';c.fillText(strip(e[1])+(e[6]?'  ·  '+e[6]:''),ncol-150,yy-6);yy+=33});yy+=0});
+   y+=ch;
+   /* family names, small */
+   const fx=cx+36,fw=cw-72;c.font='500 19px Nunito';
+   const blocks=FAMD.map(g=>({g,lines:wrapBy(c,g.t,fw,', ')}));
+   const fh=36+30+26+blocks.reduce((s,b)=>s+30+b.lines.length*25+(b.g.end?28:0)+10,0)-18;
+   y+=20;rr(c,cx,y,cw,fh,28);c.fillStyle='rgba(255,255,255,.9)';c.fill();
+   yy=y+40;c.textAlign='center';c.font='600 22px Fredoka';c.fillStyle='#24364a';c.fillText('Smt. Sweta Jain & Late Shri Sanjay Jain ji',W/2,yy);yy+=26;c.font='500 18px Nunito';c.fillStyle='#5d6f82';c.fillText('along with the entire Jain family',W/2,yy);yy+=34;
+   blocks.forEach(b=>{c.font='700 22px Kalam';c.fillStyle='#e8836b';const hw=c.measureText(b.g.h).width;c.font='600 14px Fredoka';const ew=c.measureText(b.g.e).width;const sx=W/2-(hw+8+ew)/2;c.textAlign='left';c.font='700 22px Kalam';c.fillStyle='#e8836b';c.fillText(b.g.h,sx,yy);c.font='600 14px Fredoka';c.fillStyle='#5d6f82';c.fillText(b.g.e,sx+hw+8,yy);c.textAlign='center';yy+=26;
+    c.font='500 19px Nunito';c.fillStyle='#24364a';b.lines.forEach(l=>{c.fillText(l,W/2,yy);yy+=25});
+    if(b.g.end){c.font='700 19px Kalam';c.fillStyle='#5d6f82';c.fillText(b.g.end,W/2,yy+2);yy+=28}yy+=10});
+   y+=fh;
+   /* rails, trains, footer */
+   const hy=y+40;c.fillStyle='#cfe6d6';c.beginPath();c.moveTo(0,hy+20);c.quadraticCurveTo(270,hy-20,540,hy+10);c.quadraticCurveTo(810,hy+40,W,hy);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
+   const ry=hy+86;c.fillStyle='#b49377';for(let sx=0;sx<W;sx+=22)c.fillRect(sx,ry-2,7,14);c.fillStyle='#8a97a6';c.fillRect(0,ry,W,3);c.fillRect(0,ry+8,W,3);
+   train(c,70,ry-56,'#9d8fd6');c.save();c.translate(W-70,0);c.scale(-1,1);train(c,0,ry-56,'#e8836b');c.restore();
+   c.textAlign='center';c.font='600 20px Fredoka';c.fillStyle='#24364a';c.fillText('BLR  →  JALPURA  ←  ETW',W/2,ry-66);
+   c.font='600 21px Nunito';c.fillStyle='#5d6f82';c.fillText(SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,ry+56);
+   return ry+86};
+  const sc=document.createElement('canvas');sc.width=W;sc.height=4000;const H=Math.ceil(draw(sc.getContext('2d'),4000));
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;draw(cv.getContext('2d'),H);
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
   if(blob){cardFile=new File([blob],'Mihir-weds-Akshita.png',{type:'image/png'});if(cardURL)URL.revokeObjectURL(cardURL);cardURL=URL.createObjectURL(blob)}
   return cardFile};
