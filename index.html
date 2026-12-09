@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261208222710';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261209222941';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -242,7 +242,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
   <div class="big">02<span>.</span>02<span>.</span>2027</div>
   <div class="day">Tuesday · the Baraat departs at 12 noon</div>
   <div class="flaps" id="cd"></div>
-  <a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a>
+  <div class="dbtns"><a class="btn" id="cal" target="_blank" rel="noopener" href="#">Book your calendar</a><button class="btn l share-img" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share as image</button></div>
  </div>
 </div></section>
 
@@ -456,7 +456,7 @@ footer .kids{font-size:16px;color:var(--soft)}
   <div id="fam"></div>
  </div>
  </div>
- <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button></div>
+ <div class="fb"><button class="btn" id="bless">Shower blessings</button><button class="btn l" id="dhol">Dhol bajao!</button><button class="btn l share-img" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>Share as image</button></div>
  <div class="ask">
   <h3>Koi sawaal hai?</h3>
   <p>Travel, stay, timings or anything else, just ask us on WhatsApp.</p>
@@ -492,6 +492,17 @@ footer .kids{font-size:16px;color:var(--soft)}
  <button id="mk-all">Copy all links</button>
  <div id="mk-out"></div>
 </div></div>
+<style>
+.dbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.shm{position:fixed;inset:0;z-index:80;background:#24364acc;display:grid;place-items:center;padding:16px;overflow:auto}
+.shm[hidden]{display:none}
+.shm-box{background:#fff;border-radius:24px;padding:16px;max-width:440px;width:100%;text-align:center;box-shadow:0 30px 60px -20px #0008}
+.shm-box img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px -18px #24364a88}
+.shm-act{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.shm-box p{font-size:13px;color:var(--soft);margin:10px 0 0}
+.btn:disabled{opacity:.6;cursor:progress}
+</style>
+<div class="shm" id="shm" hidden role="dialog" aria-label="Share invite as image"><div class="shm-box"><img id="shimg" alt="Mihir weds Akshita invite card"><div class="shm-act"><button class="btn" id="shsh" type="button">Share</button><a class="btn l" id="shdl" download="Mihir-weds-Akshita.png" href="#">Download image</a><button class="btn l" id="shx" type="button">Close</button></div><p>On a phone you can also long-press the image to save it.</p></div></div>
 <div id="sb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="sbl"></span></div>
 <button id="mt" aria-label="Pause music"></button>
 <div class="mhint" id="mhint" hidden>🎵 Tap anywhere for music</div>
@@ -629,6 +640,59 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  out.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;copy(mk(clean(),links[+b.dataset.i]),b)});
  document.getElementById('mk-all').addEventListener('click',e=>{const b=clean();copy(links.map(n=>n+': '+mk(b,n)).join('\n'),e.currentTarget)});
 }
+{const SITE=/^https?:/.test(location.protocol)&&/github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://tusharjain88954.github.io/mihir-weds-akshita/';
+ let cardFile=null,cardURL=null,making=null;
+ const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const cloud=(c,x,y,s)=>{c.fillStyle='rgba(255,255,255,.92)';[[0,0,40],[45,-18,50],[95,0,42],[50,12,45]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(x+dx*s,y+dy*s,r*s,0,7);c.fill()})};
+ const wrap=(c,t,max)=>{const w=t.split(' · '),L=[];let l='';for(const x of w){const tt=l?l+' · '+x:x;if(c.measureText(tt).width>max&&l){L.push(l+' ·');l=x}else l=tt}if(l)L.push(l);return L};
+ const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+ const arch=(c,x,y,w,h,rb)=>{const r=w/2;c.beginPath();c.moveTo(x,y+r);c.arc(x+r,y+r,r,Math.PI,0);c.lineTo(x+w,y+h-rb);c.arcTo(x+w,y+h,x+w-rb,y+h,rb);c.lineTo(x+rb,y+h);c.arcTo(x,y+h,x,y+h-rb,rb);c.closePath()};
+ const train=(c,x,y,col)=>{c.fillStyle=col;[0,92].forEach(o=>{rr(c,x+o,y,84,40,10);c.fill()});rr(c,x+184,y-8,86,48,12);c.fill();c.fillStyle='#fff';for(const o of [0,92])for(let k=0;k<3;k++){rr(c,x+o+10+k*24,y+8,16,13,3);c.fill()}c.fillStyle='#dff1fb';rr(c,x+232,y-1,28,18,5);c.fill();c.fillStyle='#24364a';rr(c,x+198,y-26,14,18,3);c.fill();[x+20,x+64,x+112,x+156,x+206,x+248].forEach(wx=>{c.beginPath();c.arc(wx,y+44,8,0,7);c.fill()});c.fillStyle='#fff';[x+20,x+64,x+112,x+156,x+206,x+248].forEach(wx=>{c.beginPath();c.arc(wx,y+44,3,0,7);c.fill()})};
+ async function make(){
+  try{await Promise.all(['600 92px Fredoka','700 44px Kalam','600 30px Nunito','500 27px Nunito','italic 500 24px Nunito'].map(f=>document.fonts.load(f,'॥ जय Aa')))}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cfe7f8');g.addColorStop(.55,'#f4f8fb');g.addColorStop(1,'#fde9da');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,227,161,.5)';c.beginPath();c.arc(930,150,95,0,7);c.fill();c.fillStyle='#fff3c9';c.beginPath();c.arc(930,150,58,0,7);c.fill();
+  cloud(c,70,190,1.1);cloud(c,800,360,.9);cloud(c,40,560,.75);
+  c.textAlign='center';c.fillStyle='#e8836b';c.font='700 44px Kalam';c.fillText('॥ जय जिनेन्द्र ॥',W/2,95);
+  const pw=340,ph=400,px=(W-pw)/2,py=130;
+  arch(c,px-16,py-16,pw+32,ph+32,34);c.fillStyle='#fff';c.fill();arch(c,px-8,py-8,pw+16,ph+16,28);c.fillStyle='#ece8fb';c.fill();
+  const im=document.querySelector('.win img');const img=await loadImg(im?im.src:'couple.jpg');
+  c.save();arch(c,px,py,pw,ph,22);c.clip();if(img){const s=Math.max(pw/img.width,ph/img.height),iw=img.width*s,ih=img.height*s;c.drawImage(img,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}else{c.fillStyle='#c4bbea';c.fillRect(px,py,pw,ph)}c.restore();
+  let y=py+ph+100;
+  c.font='600 92px Fredoka';const wa=c.measureText('Mihir').width,wb=c.measureText('Akshita').width;c.font='700 54px Kalam';const ww=c.measureText(' weds ').width;let x=(W-(wa+ww+wb))/2;
+  c.textAlign='left';c.font='600 92px Fredoka';c.fillStyle='#24364a';c.fillText('Mihir',x,y);x+=wa;c.font='700 54px Kalam';c.fillStyle='#e8836b';c.fillText(' weds ',x,y-6);x+=ww;c.font='600 92px Fredoka';c.fillStyle='#24364a';c.fillText('Akshita',x,y);
+  c.textAlign='center';y+=36;c.font='600 38px Fredoka';const dt='Tuesday · 2 February 2027',dw=c.measureText(dt).width+64;rr(c,(W-dw)/2,y,dw,64,32);c.fillStyle='#fff';c.fill();c.fillStyle='#24364a';c.fillText(dt,W/2,y+45);
+  y+=106;c.font='600 30px Nunito';c.fillStyle='#5d6f82';c.fillText('Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)',W/2,y);
+  const rows=[['31 Jan','Mandap 8 PM'],['1 Feb','Lagun 9 AM · Phoolon ki Haldi 12 PM · Mayra 3 PM · Ring Ceremony & Sangeet 6 PM'],['2 Feb','Nikrosi 9 AM · Baraat 12 PM · Varmala 2 PM · Phere 3 PM · Reception 6 PM'],['3 Feb','Vidai 4 AM']];
+  const cx=90,cw=W-180,lx=cx+40,tx=cx+180,tw=cw-220;c.font='500 27px Nunito';const lines=rows.map(r=>wrap(c,r[1],tw));const ch=34+lines.reduce((s,l)=>s+l.length*37+14,0)+40;
+  y+=30;rr(c,cx,y,cw,ch,30);c.fillStyle='rgba(255,255,255,.93)';c.fill();
+  let yy=y+56;c.textAlign='left';rows.forEach((r,i)=>{c.font='600 28px Fredoka';c.fillStyle='#e8836b';c.fillText(r[0],lx,yy);c.font='500 27px Nunito';c.fillStyle='#24364a';lines[i].forEach((l,k)=>c.fillText(l,tx,yy+k*37));yy+=lines[i].length*37+14});
+  c.font='italic 500 24px Nunito';c.fillStyle='#6f5fc0';c.fillText('Haldi dress code: Lavender',tx,yy+4);
+  c.fillStyle='#cfe6d6';c.beginPath();c.moveTo(0,H-118);c.quadraticCurveTo(270,H-160,540,H-128);c.quadraticCurveTo(810,H-96,W,H-136);c.lineTo(W,H);c.lineTo(0,H);c.closePath();c.fill();
+  const ry=H-92;c.fillStyle='#b49377';for(let sx=0;sx<W;sx+=22)c.fillRect(sx,ry-2,7,14);c.fillStyle='#8a97a6';c.fillRect(0,ry,W,3);c.fillRect(0,ry+8,W,3);
+  train(c,70,ry-56,'#9d8fd6');c.save();c.translate(W-70,0);c.scale(-1,1);train(c,0,ry-56,'#e8836b');c.restore();
+  c.textAlign='center';c.font='600 22px Fredoka';c.fillStyle='#24364a';c.fillText('BLR  →  JALPURA  ←  ETW',W/2,ry-70);
+  c.font='600 23px Nunito';c.fillStyle='#5d6f82';c.fillText('Smt. Sweta Jain & the entire Jain family  ·  '+SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-30);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(blob){cardFile=new File([blob],'Mihir-weds-Akshita.png',{type:'image/png'});if(cardURL)URL.revokeObjectURL(cardURL);cardURL=URL.createObjectURL(blob)}
+  return cardFile};
+ const ensure=()=>making||(making=make().catch(()=>null));
+ const shm=document.getElementById('shm'),shimg=document.getElementById('shimg'),shdl=document.getElementById('shdl'),shsh=document.getElementById('shsh');
+ const canShareFile=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+ const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir weds Akshita',text:'Mihir & Akshita · 2 Feb 2027 · Jalpura, Bhind\n'+SITE});return true}catch(e){return e&&e.name==='AbortError'}};
+ const openModal=()=>{shimg.src=cardURL;shdl.href=cardURL;shsh.hidden=!canShareFile(cardFile);shm.hidden=false};
+ const onClick=async ev=>{const b=ev.currentTarget,o=b.textContent;
+  if(cardFile&&canShareFile(cardFile)){if(await doShare())return;openModal();return}
+  b.textContent='Preparing image…';b.disabled=true;await ensure();b.textContent=o;b.disabled=false;
+  if(!cardFile)return;openModal()};
+ document.querySelectorAll('.share-img').forEach(b=>b.addEventListener('click',onClick));
+ shsh.addEventListener('click',async()=>{if(await doShare())shm.hidden=true});
+ document.getElementById('shx').addEventListener('click',()=>shm.hidden=true);
+ shm.addEventListener('click',e=>{if(e.target===shm)shm.hidden=true});
+ const pre=()=>setTimeout(ensure,1800);if(document.readyState==='complete')pre();else addEventListener('load',pre);
+}
+
 {const NS='tusharjain88954-mwa2027',KEY='unique-views',API='https://abacus.jasoncameron.dev';
  const live=/github\.io$/.test(location.hostname);
  let seen=false;try{seen=localStorage.getItem('mwa_seen')==='1'}catch(e){try{seen=sessionStorage.getItem('mwa_seen')==='1'}catch(e2){}}
