@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261209231812';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261213211332';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -367,7 +367,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
  <div class="c rv"><span class="tag"><i></i>Final destination</span><h2 class="ttl">Chaudhary Ki Haveli</h2><div class="sub">Jalpura, Bhind (M.P.)</div></div>
  <div class="vw rv">
   <figure class="frame"><img src="haveli.jpg" alt="Chaudhary Ki Haveli, red sandstone palace with lawns in front" loading="lazy"><figcaption>Platform no. 1</figcaption></figure>
-  <div class="vinfo"><span class="pl">ARRIVAL · 2 FEB · 12:00</span><h3>Baraat arrives at noon</h3><p>Chaudhary Ki Haveli, Jalpura, Bhind (M.P.). Reception from 6 PM the same evening. Address for the home functions on 31 Jan and 1 Feb coming soon.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Ki+Haveli+Jalpura+Bhind">Get directions</a></div>
+  <div class="vinfo"><span class="pl">ARRIVAL · 2 FEB · 12:00</span><h3>Baraat arrives at noon</h3><p>Chaudhary Ki Haveli, Jalpura, Bhind (M.P.). Reception from 7 PM the same evening. Address for the home functions on 31 Jan and 1 Feb coming soon.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Ki+Haveli+Jalpura+Bhind">Get directions</a></div>
  </div>
 </div></section>
 
@@ -563,13 +563,13 @@ const ST=[
   ['12:00 PM','Baraat','बारात','baraat','#e8836b','Dulha chala dulhan ko lene! Bringing the noise, the moves and the groom.',0,1],
   ['2:00 PM','Varmala','वरमाला','varmala','#e2a43a','Jaimala ki ghadi. Who gets lifted higher, we will see!'],
   ['3:00 PM','Phere','फेरे','phere','#e8836b','Forever begins with saat phere.'],
-  ['6:00 PM','Reception','स्वागत समारोह','reception','#9d8fd6','Khana, photo, aur phir khana.']]},
- {b:'Day 4 · Wed, 3 Feb',h:'विदाई',ev:[['4:00 AM','Vidai','विदाई','vidai','#9d8fd6','Aansu, aashirwad aur phoolon se saji gaadi. Dulhan ko ghar le aayenge.']]}
+  ['7:00 PM','Reception','स्वागत समारोह','reception','#9d8fd6','Khana, photo, aur phir khana.']]},
+ {b:'Day 4 · Wed, 3 Feb',h:'विदाई',ev:[['5:00 PM','Vidai','विदाई','vidai','#9d8fd6','Aansu, aashirwad aur phoolon se saji gaadi. Dulhan ko ghar le aayenge.']]}
 ];
 document.getElementById('stns').innerHTML=ST.map(d=>`<div class="board2 rv">${d.b}<small class="hi">${d.h}</small></div><div>${d.ev.map(e=>`<article class="stn rv${e[7]?' star':''}" style="--c:${e[4]}"><div class="sc">${scene(e[3])}</div><div class="tm">${e[0]}</div><h3>${e[1]}<span class="hi">${e[2]}</span></h3><p>${e[5]}</p>${e[6]?`<span class="dc">${e[6]}</span>`:''}</article>`).join('')}</div>`).join('');
 
 {const L=1800,T0=performance.now();const pt=()=>{const t=(performance.now()-T0)%(7*L+3000),done=t>=7*L,n=done?7:Math.floor(t/L)+1;document.querySelectorAll('.sc .pc').forEach(g=>{g.querySelector('.pn').textContent=done?'✓':n;g.classList.toggle('done',done)});document.querySelectorAll('.sc .pdone').forEach(e=>e.style.opacity=done?1:0)};pt();setInterval(pt,150)}
-const RULES=['Haldi mein lavender compulsory hai. Peela pehenke aaye toh haldi aap par hi lag jayegi.','"Bas ek aakhri gaana" sirf 4 baar bola ja sakta hai. Paanchvi baar DJ khud aapko utha dega.','Baraat mein jo nahi nachega, uski photo "serious fufa ji" album mein jayegi.','Buffet mein refill unlimited hai. Sharm limited rakhiye.','Aunty ji "beta, tumhari shaadi kab?" poochhein toh jawab: "Agle station pe, aunty ji!"','Bengaluru wale traffic ka bahana nahi chalega. Jalpura mein sirf baraat ka jam lagta hai.','Etawah wale sher ki tarah entry karenge, aur vidai pe sabse pehle roenge.','Vidai subah 4 baje hai. Jo so gaya, uski train chhoot gayi.'];
+const RULES=['Haldi mein lavender compulsory hai. Peela pehenke aaye toh haldi aap par hi lag jayegi.','"Bas ek aakhri gaana" sirf 4 baar bola ja sakta hai. Paanchvi baar DJ khud aapko utha dega.','Baraat mein jo nahi nachega, uski photo "serious fufa ji" album mein jayegi.','Buffet mein refill unlimited hai. Sharm limited rakhiye.','Aunty ji "beta, tumhari shaadi kab?" poochhein toh jawab: "Agle station pe, aunty ji!"','Bengaluru wale traffic ka bahana nahi chalega. Jalpura mein sirf baraat ka jam lagta hai.','Etawah wale sher ki tarah entry karenge, aur vidai pe sabse pehle roenge.','Vidai shaam 5 baje hai. Jo khane mein busy raha, uski train chhoot gayi.'];
 document.getElementById('rules').innerHTML=RULES.map((r,i)=>`<li><b>${i+1}</b><span>${r}</span></li>`).join('');
 
 const qs=new URLSearchParams(location.search);
@@ -618,7 +618,7 @@ addEventListener('resize',frame);frame();
 const T=new Date('2027-02-02T12:00:00+05:30').getTime(),cd=document.getElementById('cd');
 const tk2=()=>{let s=Math.max(0,(T-Date.now())/1000|0);cd.innerHTML=[[s/86400|0,'DAYS'],[s%86400/3600|0,'HOURS'],[s%3600/60|0,'MINS'],[s%60,'SECS']].map(x=>`<div class="flap"><b>${String(x[0]).padStart(2,'0')}</b><span>${x[1]}</span></div>`).join('')};
 tk2();setInterval(tk2,1000);
-document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mihir & Akshita — Shubh Vivah')+'&dates=20270202T033000Z/20270202T183000Z&location='+encodeURIComponent('Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)')+'&details='+encodeURIComponent('Nikrosi 9 AM · Baraat 12 PM · Varmala 2 PM · Phere 3 PM · Reception 6 PM');
+document.getElementById('cal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Mihir & Akshita — Shubh Vivah')+'&dates=20270202T033000Z/20270202T183000Z&location='+encodeURIComponent('Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)')+'&details='+encodeURIComponent('Nikrosi 9 AM · Baraat 12 PM · Varmala 2 PM · Phere 3 PM · Reception 7 PM');
 
 const burst=(x,y,n,cols)=>{for(let i=0;i<n;i++){const b=document.createElement('i');b.className='pt';b.style.left=x+'px';b.style.top=y+'px';b.style.background=cols[i%cols.length];b.style.setProperty('--x',(Math.random()*460-230)+'px');b.style.setProperty('--y',(-140-Math.random()*340)+'px');document.body.appendChild(b);setTimeout(()=>b.remove(),2000)}};
 const at=el=>{const q=el.getBoundingClientRect();return[q.left+q.width/2,q.top]};
