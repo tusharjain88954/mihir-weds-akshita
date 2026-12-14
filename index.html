@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261214161523';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261214172304';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -724,7 +724,7 @@ document.getElementById('fam').innerHTML=FAM.map(g=>`<section class="fg"><div cl
  const ensure=()=>making||(making=make().catch(()=>null));
  const shm=document.getElementById('shm'),shimg=document.getElementById('shimg'),shdl=document.getElementById('shdl'),shsh=document.getElementById('shsh');
  const canShareFile=f=>{try{return !!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
- const MSG='Jai Jinendra 🙏\n\n🚂 All aboard the Baraat Express!\n\nWith hearts full of joy, we warmly invite you and your family to the wedding of\n💍 *Mihir & Akshita* 💍\n\n📅 Tuesday, 2 February 2027\n📍 Chaudhary Ki Haveli, Jalpura, Bhind (M.P.)\n\nFrom phoolon ki haldi and shaam-e-sangeet to the baraat and saat phere, the celebrations begin on 31 January. Your presence and blessings will make our day complete. Aapka intezaar rahega! ❤️\n\nAll the details, timings and directions:\n'+SITE;
+ const MSG='Jai Jinendra 🙏\n\nJain parivar ki taraf se aapko sapariwar sadar aamantran 💌\n*Mihir & Akshita* ki Baraat Express chalne wali hai! 🚂\n\nApni seat confirm kijiye. Card kholiye, ek surprise aapka intezaar kar raha hai 🎁👇\n'+SITE;
 const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir weds Akshita',text:MSG});return true}catch(e){return e&&e.name==='AbortError'}};
  const openModal=()=>{shimg.src=cardURL;shdl.href=cardURL;shsh.hidden=!canShareFile(cardFile);shm.hidden=false};
  const onClick=async ev=>{const b=ev.currentTarget;
