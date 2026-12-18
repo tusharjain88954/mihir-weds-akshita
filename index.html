@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261215090058';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261218105816';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -356,6 +356,14 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 .frame{position:relative;margin:0;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -36px #24364a77;background:#fff;padding:10px}
 .frame img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px}
 .frame figcaption{position:absolute;left:22px;bottom:22px;background:#fff;border-radius:20px;padding:3px 14px;font:600 14px Fredoka}
+.vstack{position:relative;aspect-ratio:4/3;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
+.vcard{position:absolute;inset:0;margin:0;border-radius:28px;background:#fff;padding:10px;box-shadow:0 30px 60px -36px #24364a77;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;cursor:grab;transform-origin:50% 90%}
+.vcard:active{cursor:grabbing}
+.vcard img{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;pointer-events:none}
+.vcard figcaption{position:absolute;left:22px;bottom:22px;background:#fff;border-radius:20px;padding:3px 14px;font:600 14px Fredoka}
+.vnav{position:absolute;top:50%;z-index:30;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:#ffffffe6;color:var(--ink);font:600 30px/40px Fredoka;box-shadow:0 10px 24px -10px #24364a88;cursor:pointer;padding:0}
+.vnav.prev{left:18px}.vnav.next{right:18px}
+.vcount{position:absolute;right:22px;bottom:22px;z-index:30;background:var(--ink);color:#fff;border-radius:20px;padding:3px 12px;font:600 13px Fredoka}
 .vside{display:grid;gap:20px}
 .vinfo{background:#fff;border-radius:28px;padding:24px;box-shadow:0 30px 60px -40px #24364a66}
 .vinfo .pl{display:inline-block;background:#f6d55c;border:2px solid var(--ink);border-radius:6px;padding:2px 10px;font:600 13px Fredoka}
@@ -366,7 +374,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 <section class="band venue"><div class="wrap">
  <div class="c rv"><span class="tag"><i></i>Final destination</span><h2 class="ttl">Chaudhary Ki Haveli</h2><div class="sub">Jalpura, Bhind (M.P.)</div></div>
  <div class="vw rv">
-  <figure class="frame"><img src="haveli.jpg" alt="Chaudhary Ki Haveli, red sandstone palace with lawns in front" loading="lazy"><figcaption>Platform no. 1</figcaption></figure>
+  <div class="vstack" id="vstack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Venue photos, swipe or use the arrows"><figure class="vcard"><img src="haveli.jpg" alt="Chaudhary Ki Haveli, red sandstone palace with lawns in front" style="object-position:50% 50%" loading="eager" draggable="false"><figcaption>Platform no. 1</figcaption></figure><figure class="vcard"><img src="venue-2.jpg" alt="Chaudhary Ki Haveli lit up in orange at night" style="object-position:50% 50%" loading="eager" draggable="false"><figcaption>Platform no. 2</figcaption></figure><figure class="vcard"><img src="venue-3.jpg" alt="White and gold pavilion with domes on the lawns" style="object-position:50% 55%" loading="eager" draggable="false"><figcaption>Platform no. 3</figcaption></figure><figure class="vcard"><img src="venue-4.jpg" alt="Blue swimming pool with palm trees" style="object-position:50% 72%" loading="lazy" draggable="false"><figcaption>Platform no. 4</figcaption></figure><figure class="vcard"><img src="venue-5.jpg" alt="Guest building and tiled courtyard" style="object-position:50% 45%" loading="lazy" draggable="false"><figcaption>Platform no. 5</figcaption></figure><figure class="vcard"><img src="venue-6.jpg" alt="Carved mandap with red and gold chairs inside the hall" style="object-position:50% 62%" loading="lazy" draggable="false"><figcaption>Platform no. 6</figcaption></figure><button class="vnav prev" type="button" aria-label="Previous photo">&#8249;</button><button class="vnav next" type="button" aria-label="Next photo">&#8250;</button><div class="vcount" aria-live="polite">1 / 6</div></div>
   <div class="vinfo"><span class="pl">ARRIVAL · 2 FEB · 12:00</span><h3>Baraat arrives at noon</h3><p>Chaudhary Ki Haveli, Jalpura, Bhind (M.P.). Reception from 7 PM the same evening. Address for the home functions on 31 Jan and 1 Feb coming soon.</p><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chaudhary+Ki+Haveli+Jalpura+Bhind">Get directions</a></div>
  </div>
 </div></section>
@@ -739,6 +747,23 @@ const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir
  const pre=()=>setTimeout(ensure,1800);if(document.readyState==='complete')pre();else addEventListener('load',pre);
 }
 
+{const st=document.getElementById('vstack');if(st){const cards=[...st.querySelectorAll('.vcard')],n=cards.length,cnt=st.querySelector('.vcount');let cur=0,dx=0,x0=0,drag=false,busy=false;
+ const back=['','translate(16px,12px) rotate(2.5deg) scale(.95)','translate(-14px,22px) rotate(-2.5deg) scale(.9)'];
+ const lay=()=>{cards.forEach((c,i)=>{const d=(i-cur+n)%n;c.style.zIndex=10-Math.min(d,9);c.style.opacity=d<3?1:0;c.style.transform=d===0?'translateX('+dx+'px) rotate('+(dx/30)+'deg)':back[Math.min(d,2)];c.setAttribute('aria-hidden',d?'true':'false')});cnt.textContent=(cur+1)+' / '+n};
+ const fly=dir=>'translateX('+(dir*st.offsetWidth*1.15)+'px) rotate('+(dir*14)+'deg)';
+ const go=s=>{if(busy)return;busy=true;dx=0;
+  if(s>0){const old=cards[cur];cur=(cur+1)%n;lay();old.style.zIndex=20;old.style.opacity=0;old.style.transform=fly(-1);
+   setTimeout(()=>{old.style.transition='none';lay();void old.offsetWidth;old.style.transition='';busy=false},430)}
+  else{cur=(cur-1+n)%n;const nw=cards[cur];nw.style.transition='none';nw.style.zIndex=20;nw.style.opacity=0;nw.style.transform=fly(-1);void nw.offsetWidth;nw.style.transition='';lay();nw.style.zIndex=20;
+   setTimeout(()=>{lay();busy=false},430)}};
+ st.querySelector('.prev').addEventListener('click',()=>go(-1));st.querySelector('.next').addEventListener('click',()=>go(1));
+ st.querySelectorAll('.vnav').forEach(b=>b.addEventListener('pointerdown',e=>e.stopPropagation()));
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+ st.addEventListener('pointerdown',e=>{if(busy)return;drag=true;x0=e.clientX;dx=0;cards[cur].style.transition='none';try{st.setPointerCapture(e.pointerId)}catch(_){}});
+ st.addEventListener('pointermove',e=>{if(!drag)return;dx=e.clientX-x0;lay()});
+ const end=()=>{if(!drag)return;drag=false;cards[cur].style.transition='';const d=dx;dx=0;if(d<-60)go(1);else if(d>60)go(-1);else lay()};
+ st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+ lay()}}
 {const NS='tusharjain88954-mwa2027',KEY='unique-views',API='https://abacus.jasoncameron.dev';
  const live=/github\.io$/.test(location.hostname);
  let seen=false;try{seen=localStorage.getItem('mwa_seen')==='1'}catch(e){try{seen=sessionStorage.getItem('mwa_seen')==='1'}catch(e2){}}
