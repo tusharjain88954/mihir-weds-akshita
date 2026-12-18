@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mihir weds Akshita</title>
-<script>(function(){var VER='20261218114535';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
+<script>(function(){var VER='20261218114738';if(location.protocol.indexOf('http')!==0)return;function chk(){try{fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=(v||'').trim();if(!v||v===VER)return;var u=new URL(location.href);if(u.searchParams.get('v')===v)return;u.searchParams.set('v',v);location.replace(u.toString())}).catch(function(){})}catch(e){}}chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()})})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Kalam:wght@400;700&family=Noto+Sans+Kannada:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -397,6 +397,19 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 </div></section>
 
 <style>
+.lif{display:flex;flex-direction:column;align-items:center;gap:14px;margin:30px auto 0;transition:margin .55s cubic-bezier(.3,.7,.2,1);background:none;border:0;padding:0;cursor:pointer;font:600 18px Fredoka;color:var(--ink)}
+.lif-env{position:relative;display:block;width:230px;height:146px;border-radius:14px;background:#f8d2c3;box-shadow:0 24px 44px -24px #24364a88;perspective:700px;transition:transform .3s}
+.lif:hover .lif-env{transform:translateY(-3px) rotate(-1.5deg)}
+.lif-pocket{position:absolute;inset:0;border-radius:14px;background:#f2b8a3;clip-path:polygon(0 100%,0 18%,50% 62%,100% 18%,100% 100%)}
+.lif-flap{position:absolute;left:0;top:0;width:100%;height:64%;background:#e8836b;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .55s cubic-bezier(.3,.7,.2,1);border-radius:14px 14px 0 0;z-index:1}
+.lif-seal{position:absolute;left:50%;top:64%;width:46px;height:46px;margin:-30px 0 0 -23px;border-radius:50%;background:#c9553e;color:#fff;display:grid;place-items:center;font-size:22px;line-height:1;box-shadow:0 0 0 4px #f8d2c3;z-index:2;transition:opacity .25s,transform .4s}
+.shagun.open .lif{margin-top:104px}
+.shagun.open .lif-flap{transform:rotateX(180deg);z-index:0}
+.shagun.open .lif-seal{opacity:0;transform:scale(.4)}
+.sgwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+.sgwrap>div{overflow:hidden;min-height:0;padding:0 14px;transition:padding .6s}
+.shagun.open .sgwrap{grid-template-rows:1fr}
+.shagun.open .sgwrap>div{padding-bottom:36px}
 .shagun .sg{max-width:560px;margin:26px auto 0;background:#fff;border-radius:28px;padding:clamp(22px,4vw,34px);box-shadow:0 30px 60px -40px #24364a66;text-align:center;border-top:10px solid var(--coral)}
 .shagun .sg .l{margin:3px 0;font-size:17px;line-height:1.5;color:var(--soft)}
 .shagun .sg .l b{color:var(--ink)}
@@ -406,7 +419,9 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
 </style>
 <section class="band shagun"><div class="wrap">
  <div class="c rv"><span class="tag"><i></i>Shagun &amp; aashirwad</span><h2 class="ttl">Ek lifafa, dher saara pyaar</h2></div>
- <div class="sg rv">
+ <button class="lif rv" id="lif" type="button" aria-expanded="false" aria-controls="sgbox"><span class="lif-env" aria-hidden="true"><span class="lif-pocket"></span><span class="lif-flap"></span><span class="lif-seal">&#9829;</span></span><span class="lif-t">Tap to open the lifafa</span></button>
+ <div class="sgwrap" id="sgbox"><div inert>
+ <div class="sg">
   <p class="l">Aapka aashirwad hi hamare liye sabse bada tohfa hai.</p>
   <p class="l">Agar aap door se bhi apna pyaar aur shagun bhejna chahein,</p>
   <p class="l">toh yeh QR kisi bhi UPI app se scan kijiye.</p>
@@ -414,6 +429,7 @@ h1,h2,h3{font-family:Fredoka,sans-serif;font-weight:600;line-height:1.08;text-wr
   <div class="sbtns"><a class="btn" id="upipay" href="upi://pay?pa=jain88954-4@okicici&amp;pn=Tushar%20Jain&amp;cu=INR&amp;tn=Shagun%20for%20Mihir%20and%20Akshita">Send shagun 💌</a><button class="btn l" id="upicp" type="button">Copy UPI ID</button></div>
   <p class="sfine">Tap the button on your phone, or scan the QR with any UPI app.</p>
  </div>
+ </div></div>
 </div></section>
 
 <style>
@@ -784,6 +800,7 @@ const doShare=async()=>{try{await navigator.share({files:[cardFile],title:'Mihir
  const end=()=>{if(!drag)return;drag=false;cards[cur].style.transition='';const d=dx;dx=0;if(d<-60)go(1);else if(d>60)go(-1);else lay()};
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
  lay()}}
+{const l=document.getElementById('lif');if(l){const sec=l.closest('.shagun'),box=document.querySelector('#sgbox>div'),t=l.querySelector('.lif-t');l.addEventListener('click',()=>{const o=sec.classList.toggle('open');l.setAttribute('aria-expanded',o);box.inert=!o;t.textContent=o?'Close the lifafa':'Tap to open the lifafa';if(o)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}),350)})}}
 {const c=document.getElementById('upicp');if(c)c.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('jain88954-4@okicici');c.textContent='Copied! ✓'}catch(e){c.textContent='jain88954-4@okicici'}setTimeout(()=>c.textContent='Copy UPI ID',2500)})}
 {const NS='tusharjain88954-mwa2027',KEY='unique-views',API='https://abacus.jasoncameron.dev';
  const live=/github\.io$/.test(location.hostname);
